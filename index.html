@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remote browser input check</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.56 system-ui, sans-serif; color: #14252c; background: #f3f5f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(1rem, 4vw, 2.75rem); }
+    main { max-width: 46rem; margin: 0 auto; }
+    h1 { margin: 0 0 .45rem; font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: -.035em; line-height: 1.15; }
+    p { margin: .5rem 0; }
+    .panel { margin: 1.2rem 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #becaca; border-radius: .8rem; background: #fff; }
+    .controls { display: flex; flex-flow: row wrap; gap: .65rem; align-items: center; margin: 1rem 0; }
+    label { font-weight: 650; }
+    button, select { font: inherit; min-height: 2.75rem; border: 1px solid #7f9697; border-radius: .45rem; padding: .4rem .8rem; background: #fff; color: #14252c; }
+    button { cursor: pointer; }
+    #sample { background: #155e58; border-color: #155e58; color: #fff; font-weight: 650; }
+    :focus-visible { outline: 3px solid #c55211; outline-offset: 3px; }
+    .scroller { overflow-x: auto; }
+    table { width: 100%; min-width: 24rem; border-collapse: collapse; text-align: left; }
+    th, td { padding: .45rem .5rem; border-bottom: 1px solid #dfe6e6; }
+    th { background: #eaf1f1; }
+    td:first-child { font-variant-numeric: tabular-nums; }
+    a { color: #155e58; text-underline-offset: 3px; }
+    footer { font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Remote browser input check</h1>
+    <p>Open this page in the browser you want to test. Use the same tab when switching between Live View and your CDP client.</p>
+    <div class="panel">
+      <p>Choose a label for the connection under test, then click or tap <strong>Send test input</strong>. To check keyboard input, tab to the button and press Enter or Space. Switch the label when you hand control over.</p>
+      <div class="controls">
+        <label for="connection">Connection label</label>
+        <select id="connection"><option>Live View</option><option>CDP</option></select>
+        <button id="sample" type="button">Send test input</button>
+        <button id="reset" type="button">Clear events</button>
+      </div>
+      <p id="status" role="status">Waiting for input on the sample button.</p>
+      <div class="scroller">
+        <table aria-label="Most recent test input events">
+          <thead><tr><th scope="col">Time</th><th scope="col">Connection label</th><th scope="col">Event</th><th scope="col">Detail</th></tr></thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+      <p>The labels are yours to set. The page records events on the sample button and keeps the latest 24 in this tab.</p>
+    </div>
+    <footer>Built by the Cloudbrowser team. Follow the <a href="https://cloudbrowser.tv/virtual-browser" target="_blank" rel="noopener noreferrer">virtual browser setup guide</a> to open a new remote Chrome with Live View and CDP.</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
